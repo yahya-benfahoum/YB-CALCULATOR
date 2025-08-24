@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            yb-calculator
+        </title>
+        <style>
+            body{
+                background-color: black;
+                color: white;
+                font-size: 40px;
+            }
+            button{
+                background-color: rgb(53, 52, 52);
+                color: white;
+                width: 65px;
+                height: 65px;
+                border-radius: 32px;
+                font-size: 30px;
+                border: 0;
+                margin-bottom: 20px;
+            }
+            .orange-button{
+                background-color: orange;
+            }
+            .clear-button{
+                width: 280px;
+                height: 50px;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <p class="js-calculation"></p>
+        </div>
+        <div>
+            <button class="grey-button" onclick="updatcalculation('1')">1</button>
+            <button class="grey-button" onclick="updatcalculation('2')">2</button>
+            <button class="grey-button" onclick="updatcalculation('3')">3</button>
+            <button class="orange-button" onclick="updatcalculation('+')">+</button>
+        </div>
+        <div>
+            <button class="grey-button" onclick="updatcalculation('4')">4</button>
+            <button class="grey-button" onclick="updatcalculation('5')">5</button>
+            <button class="grey-button" onclick="updatcalculation('6')">6</button>
+            <button class="orange-button" onclick="updatcalculation('-')">-</button>
+        </div>
+        <div>
+            <button class="grey-button" onclick="updatcalculation('7')">7</button>
+            <button class="grey-button" onclick="updatcalculation('8')">8</button>
+            <button class="grey-button" onclick="updatcalculation('9')">9</button>
+            <button class="orange-button" onclick="updatcalculation('*')">*</button>
+        </div>
+        <div>
+            <button class="grey-button" onclick="updatcalculation('0')">0</button>
+            <button class="grey-button" onclick="updatcalculation('.')">.</button>
+            <button class="grey-button" onclick="
+            calculation = eval(calculation);
+            localStorage.setItem('calculation',calculation);
+            displaycalculation();
+            ">=</button>
+            <button class="orange-button" onclick="updatcalculation('/')">/</button>
+        </div>
+        <div>
+            <button class="clear-button" onclick="
+                calculation='';
+                localStorage.setItem('calculation',calculation);
+                displaycalculation();
+                ">clear</button>
+        </div>
+        <script>
+            let calculation = localStorage.getItem('calculation')||'';
+            displaycalculation();
+
+            function updatcalculation(value){
+                calculation += value ;
+                displaycalculation();
+                localStorage.setItem('calculation',calculation);
+            }
+            
+            function displaycalculation(){
+                document.querySelector('.js-calculation')
+                .innerHTML = calculation;
+            }
+        </script>
+    </body>
+</html>
